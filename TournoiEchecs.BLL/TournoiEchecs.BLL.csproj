@@ -10,4 +10,9 @@
     <Folder Include="Services\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TournoiEchecs.DAL\TournoiEchecs.DAL.csproj" />
+    <ProjectReference Include="..\TournoiEchecs.DL\TournoiEchecs.DL.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,5 @@
+﻿CREATE TABLE [dbo].[Status]
+(
+	[Id] INT NOT NULL PRIMARY KEY IDENTITY,
+	[Status] NVARCHAR(100) NOT NULL,
+)

@@ -10,4 +10,8 @@
     <Folder Include="Reopsitories\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TournoiEchecs.DL\TournoiEchecs.DL.csproj" />
+  </ItemGroup>
+
 </Project>

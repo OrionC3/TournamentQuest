@@ -6,4 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TournoiEchecs.BLL\TournoiEchecs.BLL.csproj" />
+    <ProjectReference Include="..\TournoiEchecs.DL\TournoiEchecs.DL.csproj" />
+  </ItemGroup>
+
 </Project>
