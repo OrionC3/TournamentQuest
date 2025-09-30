@@ -19,7 +19,7 @@ namespace TournoiEchecs.DL.Entities
         public string Status { get; set; }
         public int CurrentRound { get; set; }
         public bool WomenOnly { get; set; }
-        public DateTime InscriptionEndDate { get; set; }
+        public DateTime RegistrationEndDate { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime UpdateDate { get; set; }
     }

@@ -7,4 +7,32 @@
     <Property Name="ParentElementType" Value="SqlTable" />
     <Property Name="NewName" Value="Registered_Number" />
   </Operation>
+  <Operation Name="Rename Refactor" Key="6b98d273-03e5-41a5-a7d0-c95a2af99e61" ChangeDateTime="09/30/2025 13:55:06">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[Inscription_End_Date]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Registration_End_Date" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="d555026b-67d2-4740-8ad8-e884576b9301" ChangeDateTime="09/30/2025 13:58:58">
+    <Property Name="ElementName" Value="[dbo].[User_].[Gender]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[User_]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Gender" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="5c2d97c1-3606-40a6-8d40-db8cc44f6404" ChangeDateTime="09/30/2025 14:40:27">
+    <Property Name="ElementName" Value="[dbo].[User_].[Gender]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[User_]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Genre" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="90c2768e-103a-4dfb-9e6c-8712bc1691da" ChangeDateTime="09/30/2025 14:40:56">
+    <Property Name="ElementName" Value="[dbo].[User_].[Genre]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[User_]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Gender" />
+  </Operation>
 </Operations>

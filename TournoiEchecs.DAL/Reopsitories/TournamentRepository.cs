@@ -15,8 +15,8 @@ namespace TournoiEchecs.DAL.Reopsitories
             using (SqlCommand cmd = connection.CreateCommand())
             {
                 cmd.CommandText = @$"INSERT INTO {TableName} 
-                (NAME, LOCATION, REGISTERED_NUMBER, MIN_PLAYERS, MAX_PLAYERS, MIN_ELO, MAX_ELO, STATUS, CURRENT_ROUND, WOMEN_ONLY, INSCRIPTION_END_DATE, CREATED_DATE, UPDATE_DATE),
-                VALUES(@name,@location,@registeredNumber, @minPlayers, @maxPlayers, @minElo, @maxElo, @status, @currentRound, @womenOnly, @inscriptionEndDate, @createdDate, @updateDate)";
+                (NAME, LOCATION, REGISTERED_NUMBER, MIN_PLAYERS, MAX_PLAYERS, MIN_ELO, MAX_ELO, STATUS, CURRENT_ROUND, WOMEN_ONLY, REGISTRATION_END_DATE, CREATED_DATE, UPDATE_DATE),
+                VALUES(@name,@location,@registeredNumber, @minPlayers, @maxPlayers, @minElo, @maxElo, @status, @currentRound, @womenOnly, @registrationEndDate, @createdDate, @updateDate)";
 
                 cmd.Parameters.AddWithValue("@name", t.Name);
                 cmd.Parameters.AddWithValue("@location", t.Location);
@@ -28,7 +28,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@status", t.Status);
                 cmd.Parameters.AddWithValue("@currentRound", t.CurrentRound);
                 cmd.Parameters.AddWithValue("@womenOnly", t.WomenOnly);
-                cmd.Parameters.AddWithValue("@inscriptionEndDate", t.InscriptionEndDate);
+                cmd.Parameters.AddWithValue("@registrationEndDate", t.RegistrationEndDate);
                 cmd.Parameters.AddWithValue("@createdDate", t.CreatedDate);
                 cmd.Parameters.AddWithValue("@updateDate", t.UpdateDate);
 
@@ -55,7 +55,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                                         STATUS = @status,
                                         CURRENT_ROUND = @currentRound,
                                         WOMEN_ONLY = @womenOnly,
-                                        INSCRIPTION_END_DATE = @inscriptionEndDate,
+                                        REGISTRATION_END_DATE = @registrationEndDate,
                                         CREATED_DATE = @createdDate,
                                         UPDATE_DATE = @updateDate
                                     WHERE ID = @id;";
@@ -71,7 +71,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@status", t.Status);
                 cmd.Parameters.AddWithValue("@currentRound", t.CurrentRound);
                 cmd.Parameters.AddWithValue("@womenOnly", t.WomenOnly);
-                cmd.Parameters.AddWithValue("@inscriptionEndDate", t.InscriptionEndDate);
+                cmd.Parameters.AddWithValue("@RegistrationEndDate", t.RegistrationEndDate);
                 cmd.Parameters.AddWithValue("@createdDate", t.CreatedDate);
                 cmd.Parameters.AddWithValue("@updateDate", t.UpdateDate);
 
@@ -96,7 +96,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                 Status = (string)reader["Status"],
                 CurrentRound = (int)reader["Current_Round"],
                 WomenOnly = (bool)reader["Women_Only"],
-                InscriptionEndDate = (DateTime)reader["Inscription_End_date"],
+                RegistrationEndDate = (DateTime)reader["Registration_End_date"],
                 CreatedDate = (DateTime)reader["Created_Date"],
                 UpdateDate = (DateTime)reader["Update_Date"],
             };
