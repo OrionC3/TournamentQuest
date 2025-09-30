@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TournoiEchecs", "TournoiEchecs\TournoiEchecs.csproj", "{029CD6F2-0F3D-45D0-9D55-E00854EE3E26}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TournoiEchecs.BLL", "TournoiEchecs.BLL\TournoiEchecs.BLL.csproj", "{DC818C23-B034-449F-80CA-6D92AF837385}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TournoiEchecs.DAL", "TournoiEchecs.DAL\TournoiEchecs.DAL.csproj", "{A2CE4135-4B8B-44FC-8D55-5FF8E9D93727}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TournoiEchecs.DL", "TournoiEchecs.DL\TournoiEchecs.DL.csproj", "{2C28BE6A-E76F-4BC1-B843-8278DB3AC821}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "TournoiEchecs_DB", "TournoiEchecs_DB\TournoiEchecs_DB.sqlproj", "{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{029CD6F2-0F3D-45D0-9D55-E00854EE3E26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{029CD6F2-0F3D-45D0-9D55-E00854EE3E26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{029CD6F2-0F3D-45D0-9D55-E00854EE3E26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{029CD6F2-0F3D-45D0-9D55-E00854EE3E26}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC818C23-B034-449F-80CA-6D92AF837385}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC818C23-B034-449F-80CA-6D92AF837385}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC818C23-B034-449F-80CA-6D92AF837385}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC818C23-B034-449F-80CA-6D92AF837385}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A2CE4135-4B8B-44FC-8D55-5FF8E9D93727}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2CE4135-4B8B-44FC-8D55-5FF8E9D93727}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2CE4135-4B8B-44FC-8D55-5FF8E9D93727}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2CE4135-4B8B-44FC-8D55-5FF8E9D93727}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C28BE6A-E76F-4BC1-B843-8278DB3AC821}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C28BE6A-E76F-4BC1-B843-8278DB3AC821}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C28BE6A-E76F-4BC1-B843-8278DB3AC821}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C28BE6A-E76F-4BC1-B843-8278DB3AC821}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B30F8A0C-54F5-412C-9D7D-C78BAE7BF1E3}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2BC22AB1-0CD0-4A5F-96CE-9A48E2686FED}
+	EndGlobalSection
+EndGlobal
