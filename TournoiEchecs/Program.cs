@@ -1,7 +1,13 @@
+using TournoiEchecs.BLL.Services;
+using TournoiEchecs.DAL.Reopsitories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<TournamentService>();
+builder.Services.AddScoped<TournamentRepository>();
 
 var app = builder.Build();
 
