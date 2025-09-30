@@ -1,16 +1,21 @@
 ﻿using Microsoft.Data.SqlClient;
+using TournoiEchecs.DL.Entities;
 
 namespace TournoiEchecs.DAL.Reopsitories
 {
-    public class CategoryRepository : BaseRepository<Object, int>
+    public class CategoryRepository : BaseRepository<Category, int>
     {
         protected override string TableName => "Category";
 
         protected override string ColumnIdName => "Id";
 
-        public override object Map(SqlDataReader reader)
+        public override Category Map(SqlDataReader reader)
         {
-            throw new NotImplementedException();
+            return new Category()
+            {
+                Id = (int)reader["ID"],
+                CategoryName = (string)reader["Category"],
+            };
         }
     }
 }
