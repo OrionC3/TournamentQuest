@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TournoiEchecs.DL.Entities
+namespace TournoiEchecs.DL.Enums
 {
     public enum UserRole
     {
