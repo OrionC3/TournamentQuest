@@ -63,4 +63,7 @@
     <Build Include="Category.sql" />
     <Build Include="Tournament_Category.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <RefactorLog Include="TournoiEchecs_DB.refactorlog" />
+  </ItemGroup>
 </Project>
