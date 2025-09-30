@@ -8,7 +8,7 @@
 	[Max_Players] INT NOT NULL,
 	[Min_Elo] INT,
 	[Max_Elo] INT,
-	[Status_Id] INT NOT NULL FOREIGN KEY REFERENCES [Status](Id),
+	[Status] NVARCHAR(50) NOT NULL ,
 	[current_Round] INT NOT NULL, 
 	[Women_Only] BIT NOT NULL,
 	[Inscription_End_Date] DATETIME2 NOT NULL,

@@ -59,11 +59,8 @@
   </ItemGroup>
   <ItemGroup>
     <Build Include="User_.sql" />
-    <Build Include="Genre.sql" />
-    <Build Include="Role.sql" />
     <Build Include="Tournament.sql" />
     <Build Include="Category.sql" />
     <Build Include="Tournament_Category.sql" />
-    <Build Include="Status.sql" />
   </ItemGroup>
 </Project>
