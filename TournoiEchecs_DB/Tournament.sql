@@ -2,7 +2,7 @@
 (
 	[Id] INT NOT NULL PRIMARY KEY IDENTITY,
 	[Name] NVARCHAR(100) NOT NULL,
-	[Location] NVARCHAR(255),
+	[Location] NVARCHAR(255)NOT NULL,
 	[Registered_Number] INT NOT NULL,
 	[Min_Players] INT NOT NULL,
 	[Max_Players] INT NOT NULL,

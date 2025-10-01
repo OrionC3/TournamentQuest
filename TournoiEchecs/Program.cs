@@ -41,6 +41,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 #endregion
 
+builder.Services.AddScoped<TournamentService>();
+builder.Services.AddScoped<TournamentRepository>();
+
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<CategoryRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
