@@ -14,7 +14,7 @@ namespace TournoiEchecs.DL.Entities
         public string Email { get; set; }
         public string Password { get; set; }
         public DateTime BirthDate { get; set; }
-        public string Genre { get; set; }
+        public string Gender { get; set; }
         public int Elo { get; set; }
         public UserRole Role { get; set; }
     }
