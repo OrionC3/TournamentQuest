@@ -7,7 +7,7 @@
 	[Birth_Date] DATETIME2 NOT NULL,
 	[Gender] NVARCHAR(50) NOT NULL,
 	[Elo] INT NOT NULL,
-	[Role] NVARCHAR(15) NOT NULL ,
+	[Role] NVARCHAR(15) NOT NULL,
 	
 
 )
