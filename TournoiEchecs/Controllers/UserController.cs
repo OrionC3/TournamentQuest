@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TournoiEchecs.BLL.Services;
 using TournoiEchecs.DL.Entities;
+using TournoiEchecs.Extensions;
 using TournoiEchecs.Mappers;
 using TournoiEchecs.Models.Users;
 
@@ -55,13 +56,20 @@ namespace TournoiEchecs.Controllers
             ClaimsPrincipal claims = new ClaimsPrincipal(
                             new ClaimsIdentity([
                                     new Claim(ClaimTypes.Sid, u.Pseudo.ToString()),
-                        new Claim(ClaimTypes.Role, u.Role.ToString())
+                        new Claim(ClaimTypes.Role, u.Role.ToString()),
+                        new Claim(ClaimTypes.Email, u.Email.ToString()),
                                 ],
                             CookieAuthenticationDefaults.AuthenticationScheme)
                         );
 
             HttpContext.SignInAsync(claims);
 
+            return RedirectToAction("Index", "Home");
+        }
+
+        public IActionResult Logout()
+        {
+            HttpContext.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
     }
