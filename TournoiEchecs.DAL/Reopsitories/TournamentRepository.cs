@@ -24,8 +24,8 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@registeredNumber", t.RegisteredNumber);
                 cmd.Parameters.AddWithValue("@minPlayers", t.MinPlayers);
                 cmd.Parameters.AddWithValue("@maxPlayers", t.MaxPlayers);
-                cmd.Parameters.AddWithValue("@minElo", t.MinElo);
-                cmd.Parameters.AddWithValue("@maxElo", t.MaxElo);
+                cmd.Parameters.AddWithValue("@minElo", t.MinElo is null ? DBNull.Value : t.MinElo);
+                cmd.Parameters.AddWithValue("@maxElo", t.MaxElo is null ? DBNull.Value : t.MaxElo);
                 cmd.Parameters.AddWithValue("@status", t.Status.ToString());
                 cmd.Parameters.AddWithValue("@currentRound", t.CurrentRound);
                 cmd.Parameters.AddWithValue("@womenOnly", t.WomenOnly);

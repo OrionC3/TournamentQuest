@@ -17,17 +17,19 @@ namespace TournoiEchecs.BLL.Services
             {
                 throw new Exception("Invalid number of players");
             }
-            if (t.MinElo > t.MaxElo)
+            if ((t.MinElo is not null && t.MaxElo is not null) && t.MinElo > t.MaxElo)
             {
-                throw new Exception("Invalid ELO values");
+                throw new Exception("Min elo cannot be higher than max elo");
+            }
+            if(t.MinElo > 3000 || t.MaxElo > 3000 || t.MinElo < 0 || t.MaxElo < 0)
+            {
+                throw new Exception("Elo value out of range (0 - 3000)");
             }
 
             if((t.RegistrationEndDate - DateTime.Now).Days <= t.MinPlayers)
             {
                 throw new Exception("Registration limit date too soon");
             }
-
-
             _tournamentRepository.Add(t);
         }
     }

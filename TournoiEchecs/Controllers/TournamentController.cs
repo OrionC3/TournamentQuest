@@ -10,23 +10,30 @@ namespace TournoiEchecs.Controllers
     public class TournamentController : Controller
     {
         private TournamentService _tournamentService;
+        private CategoryService _categoryService;
 
-        public TournamentController(TournamentService tournamentService)
+        public TournamentController(TournamentService tournamentService, CategoryService categoryService)
         {
             _tournamentService = tournamentService;
+            _categoryService = categoryService;
         }
 
         public IActionResult Add()
         {
-            return View();
+            TournamentFormDto t = new();
+            t.Categories = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
+            //ViewData["Categories"] = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
+            return View(t);
         }
 
         [HttpPost]
-        public IActionResult Add([FromForm] TournamentFormDto t)
+        public IActionResult Add([FromForm] TournamentFormDto t, string[] CategoryIds)
         {
             if (!ModelState.IsValid)
             {
-                throw new Exception("Invalid form");
+                t.Categories = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
+                ViewData["Categories"] = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
+                return View(t);
             }
             Tournament tournament = t.ToTournament();
 

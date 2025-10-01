@@ -10,7 +10,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Add" method="post">
+        <form asp-action="Add">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <label asp-for="Name" class="control-label"></label>
@@ -51,6 +51,21 @@
                 <label asp-for="RegistrationEndDate" class="control-label"></label>
                 <input asp-for="RegistrationEndDate" class="form-control" />
                 <span asp-validation-for="RegistrationEndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+
+                @for (int i = 0; i < Model.Categories.Count; i++)
+                {
+                    <label>@Model.Categories[i].CategoryName</label>
+                    <input type="checkbox"
+                           class="form-check-input"
+                           name="Categories[@i].IsSelected"
+                           value="true"
+                           @(Model.Categories[i].IsSelected ? "checked" : "") />
+
+                    <input type="hidden" name="Categories[@i].Id" value="@Model.Categories[i].Id" />
+                    <input type="hidden" name="Categories[@i].CategoryName" value="@Model.Categories[i].CategoryName" />
+                }
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
