@@ -28,8 +28,6 @@ namespace TournoiEchecs.Models.Tournaments
         [DisplayName("End of Registration")]
         [DataType(DataType.Date)]
         public DateTime RegistrationEndDate { get; set; }
-        //public int[] CategoryIds { get; set; }   
-
         public List<CategoryDto> Categories { get; set; }
     }
 }

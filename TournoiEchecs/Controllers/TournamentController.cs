@@ -21,13 +21,13 @@ namespace TournoiEchecs.Controllers
         public IActionResult Add()
         {
             TournamentFormDto t = new();
+            t.RegistrationEndDate = DateTime.UtcNow;
             t.Categories = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
-            //ViewData["Categories"] = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
             return View(t);
         }
 
         [HttpPost]
-        public IActionResult Add([FromForm] TournamentFormDto t, string[] CategoryIds)
+        public IActionResult Add([FromForm] TournamentFormDto t)
         {
             if (!ModelState.IsValid)
             {
@@ -41,6 +41,10 @@ namespace TournoiEchecs.Controllers
             tournament.Status = StatusEnum.WaitingPlayers;
             tournament.CreatedDate = DateTime.Now;
             tournament.UpdateDate = tournament.CreatedDate;
+
+            List<CategoryDto> categoriesDto = t.Categories.Where(c => c.IsSelected).ToList();
+
+            tournament.Categories = categoriesDto.Select(c => c.ToCategory()).ToList();
 
             _tournamentService.Add(tournament);
 

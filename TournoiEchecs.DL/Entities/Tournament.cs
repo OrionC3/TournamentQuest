@@ -15,7 +15,6 @@ namespace TournoiEchecs.DL.Entities
         public StatusEnum Status { get; set; }
         public int CurrentRound { get; set; }
         public bool WomenOnly { get; set; }
-        public List<int> CategoriesId { get; set; }
         public List<Category> Categories { get; set; }
         public DateTime RegistrationEndDate { get; set; }
         public DateTime CreatedDate { get; set; }

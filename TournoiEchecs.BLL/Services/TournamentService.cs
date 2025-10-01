@@ -13,7 +13,7 @@ namespace TournoiEchecs.BLL.Services
         }
         public void Add(Tournament t)
         {
-            if (t.MinPlayers > t.MaxPlayers)
+            if (t.MinPlayers > t.MaxPlayers || t.MinPlayers < 2)
             {
                 throw new Exception("Invalid number of players");
             }
@@ -30,7 +30,7 @@ namespace TournoiEchecs.BLL.Services
             {
                 throw new Exception("Registration limit date too soon");
             }
-            _tournamentRepository.Add(t);
+            _tournamentRepository.AddWithCategories(t);
         }
     }
 }
