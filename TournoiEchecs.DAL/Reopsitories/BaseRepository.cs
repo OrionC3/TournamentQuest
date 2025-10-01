@@ -86,6 +86,8 @@ namespace TournoiEchecs.DAL.Reopsitories
                                          END as BIT) AS isExisting;";
                 command.Parameters.AddWithValue("@id", id);
 
+                connection.Open();
+
                 return(bool)command.ExecuteScalar();
             }
         }
