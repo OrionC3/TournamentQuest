@@ -18,13 +18,26 @@ namespace TournoiEchecs.BLL.Services
         }
         public void Register(User u)
         {
-            Console.WriteLine(u.Elo == 0);
             if(_userRepository.ExistByPseudo(u.Pseudo) || _userRepository.ExistByEmail(u.Email))
             {
                 throw new Exception("User already exist !");
             }
             u.Password = Argon2.Hash(u.Password);
             _userRepository.Add(u);
+        }
+        public User Login(string login, string password)
+        {
+            User? u = _userRepository.GetByLogin(login);
+            if(u == null)
+            {
+                throw new Exception("User doesn't exist");
+            }
+
+            if (!Argon2.Verify(u.Password, password))
+            {
+                throw new Exception("Incorrect password");
+            }
+            return u;
         }
     }
 }

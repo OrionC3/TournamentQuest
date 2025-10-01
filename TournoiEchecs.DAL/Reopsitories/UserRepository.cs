@@ -1,16 +1,17 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Formats.Asn1;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
 
 namespace TournoiEchecs.DAL.Reopsitories
 {
-    public class UserRepository : BaseRepository<Object, int>
+    public class UserRepository : BaseRepository<User, int>
     {
         protected override string TableName => "User_";
 
         protected override string ColumnIdName => "Id";
 
-        public override object Map(SqlDataReader reader)
+        public override User Map(SqlDataReader reader)
         {
             return new User()
             {
@@ -114,6 +115,32 @@ namespace TournoiEchecs.DAL.Reopsitories
                 connection.Open();
 
                 return (bool)command.ExecuteScalar();
+            }
+        }
+
+        public User? GetByLogin(string login)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT * 
+                                        FROM {TableName}
+                                        WHERE EMAIL = @Login OR PSEUDO = @Login";
+                                        
+
+                command.Parameters.AddWithValue("@Login", login);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    User user = null;
+
+                    if (reader.Read())
+                    {
+                        user = Map(reader);
+                    }
+                    return user;
+                }
             }
         }
     }
