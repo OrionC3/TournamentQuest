@@ -8,7 +8,7 @@
 	[Max_Players] INT NOT NULL,
 	[Min_Elo] INT,
 	[Max_Elo] INT,
-	[Status] NVARCHAR(50) NOT NULL ,
+	[Status] NVARCHAR(50) NOT NULL,
 	[current_Round] INT NOT NULL, 
 	[Women_Only] BIT NOT NULL,
 	[Registration_End_Date] DATETIME2 NOT NULL,

@@ -1,16 +1,17 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Formats.Asn1;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
 
 namespace TournoiEchecs.DAL.Reopsitories
 {
-    public class UserRepository : BaseRepository<Object, int>
+    public class UserRepository : BaseRepository<User, int>
     {
         protected override string TableName => "User_";
 
         protected override string ColumnIdName => "Id";
 
-        public override object Map(SqlDataReader reader)
+        public override User Map(SqlDataReader reader)
         {
             return new User()
             {
@@ -78,6 +79,68 @@ namespace TournoiEchecs.DAL.Reopsitories
                 command.ExecuteNonQuery();
 
                 connection.Close();
+            }
+        }
+        public bool ExistByPseudo(string p)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = $@"SELECT
+                                        cast(CASE WHEN EXISTS (
+                                        SELECT 1 FROM {TableName} WHERE PSEUDO = @pseudo)
+                                        THEN 1
+                                        ELSE 0
+                                        END as BIT) AS isExisting;";
+                command.Parameters.AddWithValue("@pseudo", p);
+
+                connection.Open();
+
+                return (bool)command.ExecuteScalar();
+            }
+        }
+        public bool ExistByEmail(string e)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = $@"SELECT
+                                        cast(CASE WHEN EXISTS (
+                                        SELECT 1 FROM {TableName} WHERE EMAIL = @email)
+                                        THEN 1
+                                        ELSE 0
+                                        END as BIT) AS isExisting;";
+                command.Parameters.AddWithValue("@email", e);
+
+                connection.Open();
+
+                return (bool)command.ExecuteScalar();
+            }
+        }
+
+        public User? GetByLogin(string login)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT * 
+                                        FROM {TableName}
+                                        WHERE EMAIL = @Login OR PSEUDO = @Login";
+                                        
+
+                command.Parameters.AddWithValue("@Login", login);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    User user = null;
+
+                    if (reader.Read())
+                    {
+                        user = Map(reader);
+                    }
+                    return user;
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Isopoh.Cryptography.Argon2" Version="2.0.0" />
     <ProjectReference Include="..\TournoiEchecs.DAL\TournoiEchecs.DAL.csproj" />
     <ProjectReference Include="..\TournoiEchecs.DL\TournoiEchecs.DL.csproj" />
   </ItemGroup>

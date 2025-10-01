@@ -78,7 +78,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                                         STATUS = @status,
                                         CURRENT_ROUND = @currentRound,
                                         WOMEN_ONLY = @womenOnly,
-                                        REGISTRATION_END_DATE = @registrationEndDate.
+                                        REGISTRATION_END_DATE = @registrationEndDate,
                                         CREATED_DATE = @createdDate,
                                         UPDATE_DATE = @updateDate
                                     WHERE ID = @id;";
@@ -94,7 +94,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@status", t.Status);
                 cmd.Parameters.AddWithValue("@currentRound", t.CurrentRound);
                 cmd.Parameters.AddWithValue("@womenOnly", t.WomenOnly);
-                cmd.Parameters.AddWithValue("@registrationEndDate", t.RegistrationEndDate);
+                cmd.Parameters.AddWithValue("@RegistrationEndDate", t.RegistrationEndDate);
                 cmd.Parameters.AddWithValue("@createdDate", t.CreatedDate);
                 cmd.Parameters.AddWithValue("@updateDate", t.UpdateDate);
 
