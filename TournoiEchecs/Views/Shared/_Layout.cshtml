@@ -25,12 +25,23 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="Add">Add Tournament</a>
                         </li>
+                        @if(!User.IsConnected())
+                        {
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Add">Register</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Login">Login</a>
                         </li>
+                        }
+                        else
+                        {
+                        <li class="nav-item">
+                            <form method="post" class="d-inline" asp-area="" asp-controller="User" asp-action="Logout">
+                                <button class="nav-link text-dark" type="submit">Logout</button>
+                            </form>
+                        </li>
+                        }
                     </ul>
                 </div>
             </div>
