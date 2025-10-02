@@ -8,7 +8,7 @@ namespace TournoiEchecs.DL.Enums
 {
     public enum UserRole
     {
-        Admin,
-        User
+        User,
+        Admin
     }
 }
