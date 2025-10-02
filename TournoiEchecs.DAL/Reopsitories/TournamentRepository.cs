@@ -1,4 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Formats.Asn1;
+using System.Security.Cryptography;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
 
@@ -9,7 +11,44 @@ namespace TournoiEchecs.DAL.Reopsitories
         protected override string TableName => "Tournament";
 
         protected override string ColumnIdName => "Id";
-        
+
+        public Tournament? GetOneByIdWithCategories(int id)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT t.Id, t.[Name], t.[Location],t.Registered_Number,t.Min_Players,t.Max_Players,t.Min_Elo,
+                                        t.Max_Elo,t.[Status],t.current_Round,t.Women_Only,
+                                        t.Registration_End_Date,t.Created_Date,t.Update_Date, c.Id as CId, c.Category as CategoryName
+                                        FROM Tournament t
+                                        JOIN Tournament_Category tc ON t.Id = tc.Tournament_Id
+                                        JOIN Category c ON tc.Category_Id = c.Id
+                                        WHERE t.Id = @id
+                                        ";
+
+                command.Parameters.AddWithValue("@Id", id);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    Tournament t = null;
+                    List<Category> categories = [];
+
+
+                    while (reader.Read())
+                    {
+                        t = Map(reader);
+                        categories.Add(MapCategory(reader));
+                    }
+                    if (t is not null)
+                    {
+                        t.Categories = categories;
+                    }
+                    return t;
+                }
+            }
+        }
+
         public void AddWithCategories(Tournament t)
         {
             using (SqlConnection connection = new(_connectionString))
@@ -32,15 +71,15 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@registrationEndDate", t.RegistrationEndDate);
                 cmd.Parameters.AddWithValue("@createdDate", t.CreatedDate);
                 cmd.Parameters.AddWithValue("@updateDate", t.UpdateDate);
-                                
+
                 cmd.CommandText += "SELECT SCOPE_IDENTITY();";
 
                 connection.Open();
-                t.Id = Convert.ToInt32(cmd.ExecuteScalar());  
-                        
-                        
-                    
-                
+                t.Id = Convert.ToInt32(cmd.ExecuteScalar());
+
+
+
+
 
 
                 cmd.Parameters.Clear();
@@ -55,12 +94,10 @@ namespace TournoiEchecs.DAL.Reopsitories
                     i++;
                 }
                 cmd.CommandText = cmd.CommandText.Remove(cmd.CommandText.Length - 1);
-                Console.WriteLine(cmd.CommandText);
                 cmd.ExecuteNonQuery();
                 connection.Close();
             }
         }
-
         public void Update(Tournament t)
         {
             using (SqlConnection connection = new(_connectionString))
@@ -104,6 +141,26 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
+        public bool IsUserRegistered(int tournamentId, int userId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = $@"SELECT
+                                        cast(CASE WHEN EXISTS (
+                                        SELECT 1 FROM Tournament_User WHERE User_Id = @uid AND Tournament_Id = @tid)
+                                        THEN 1
+                                        ELSE 0
+                                        END as BIT) AS isExisting;";
+                command.Parameters.AddWithValue("@uid", userId);
+                command.Parameters.AddWithValue("@tid", tournamentId);
+
+                connection.Open();
+
+                return (bool)command.ExecuteScalar();
+            }
+        }
+
         public override Tournament Map(SqlDataReader reader)
         {
             return new Tournament()
@@ -114,8 +171,8 @@ namespace TournoiEchecs.DAL.Reopsitories
                 RegisteredNumber = (int)reader["Registered_Number"],
                 MinPlayers = (int)reader["Min_Players"],
                 MaxPlayers = (int)reader["Max_Players"],
-                MinElo = (int)reader["Min_Elo"],
-                MaxElo = (int)reader["Max_Elo"],
+                MinElo = reader["Min_Elo"] == DBNull.Value ? null : (int)reader["Min_Elo"],
+                MaxElo = reader["Max_Elo"] == DBNull.Value ? null : (int)reader["Max_Elo"],
                 Status = Enum.Parse<StatusEnum>(reader["Status"].ToString()!),
                 CurrentRound = (int)reader["Current_Round"],
                 WomenOnly = (bool)reader["Women_Only"],
@@ -123,6 +180,35 @@ namespace TournoiEchecs.DAL.Reopsitories
                 CreatedDate = (DateTime)reader["Created_Date"],
                 UpdateDate = (DateTime)reader["Update_Date"],
             };
+        }
+
+        public Category MapCategory(SqlDataReader reader)
+        {
+            return new Category()
+            {
+                Id = (int)reader["CId"],
+                CategoryName = (string)reader["CategoryName"],
+            };
+        }
+
+        public void RegisterUser(int tournamentId, int userId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"INSERT INTO Tournament_User 
+                                        (Tournament_Id, User_Id)
+                                        VALUES(@tid,@uid);";
+
+                command.Parameters.AddWithValue("@tid", tournamentId);
+                command.Parameters.AddWithValue("@uid", userId);
+
+                connection.Open();
+                command.ExecuteNonQuery();
+                connection.Close();
+
+
+            }
         }
     }
 }

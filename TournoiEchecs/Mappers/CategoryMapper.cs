@@ -1,5 +1,5 @@
 ﻿using TournoiEchecs.DL.Entities;
-using TournoiEchecs.Models.Tournaments;
+using TournoiEchecs.Models.Categories;
 
 namespace TournoiEchecs.Mappers
 {

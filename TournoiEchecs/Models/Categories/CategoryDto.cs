@@ -1,4 +1,4 @@
-﻿namespace TournoiEchecs.Models.Tournaments
+﻿namespace TournoiEchecs.Models.Categories
 {
     public class CategoryDto
     {
