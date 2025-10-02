@@ -20,7 +20,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                 Email = (string)reader["EMAIL"],
                 Password = (string)reader["PASSWORD"],
                 BirthDate = (DateTime)reader["BIRTH_DATE"],
-                Gender = (string)reader["GENDER"],
+                Gender = Enum.Parse<Gender>((string)reader["GENDER"]),
                 Elo = (int)reader["ELO"],
                 Role = Enum.Parse<UserRole>((string)reader["Role"]),
             };
@@ -38,9 +38,9 @@ namespace TournoiEchecs.DAL.Reopsitories
                 command.Parameters.AddWithValue("@email", u.Email);
                 command.Parameters.AddWithValue("@password", u.Password);
                 command.Parameters.AddWithValue("@birth_date", u.BirthDate);
-                command.Parameters.AddWithValue("@gender", u.Gender);
+                command.Parameters.AddWithValue("@gender", u.Gender.ToString());
                 command.Parameters.AddWithValue("@elo", u.Elo);
-                command.Parameters.AddWithValue("@role", u.Role);
+                command.Parameters.AddWithValue("@role", u.Role.ToString());
 
                 connection.Open();
 
@@ -70,9 +70,9 @@ namespace TournoiEchecs.DAL.Reopsitories
                 command.Parameters.AddWithValue("@email", u.Email);
                 command.Parameters.AddWithValue("@password", u.Password);
                 command.Parameters.AddWithValue("@birth_date", u.BirthDate);
-                command.Parameters.AddWithValue("@gender", u.Gender);
+                command.Parameters.AddWithValue("@gender", u.Gender.ToString());
                 command.Parameters.AddWithValue("@elo", u.Elo);
-                command.Parameters.AddWithValue("@role", u.Role);
+                command.Parameters.AddWithValue("@role", u.Role.ToString());
 
                 connection.Open();
 
