@@ -60,7 +60,7 @@ namespace TournoiEchecs.Controllers
 
             ClaimsPrincipal claims = new ClaimsPrincipal(
                             new ClaimsIdentity([
-                                    new Claim(ClaimTypes.Sid, u.Pseudo.ToString()),
+                                    new Claim(ClaimTypes.Sid, u.Id.ToString()),
                         new Claim(ClaimTypes.Role, u.Role.ToString()),
                         new Claim(ClaimTypes.Email, u.Email.ToString()),
                                 ],

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using TournoiEchecs.Models.Categories;
 
 namespace TournoiEchecs.Models.Tournaments
 {
