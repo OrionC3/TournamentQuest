@@ -17,7 +17,7 @@ namespace TournoiEchecs.BLL.Services
         }
         public void Add(Tournament t)
         {
-            if (t.MinPlayers > t.MaxPlayers || t.MinPlayers < 2)
+            if (t.MinPlayers > t.MaxPlayers || t.MinPlayers < 2 || t.MaxPlayers > 32 || t.MinPlayers%2 == 1 || t.MaxPlayers%2 == 1)
             {
                 throw new TournamentPlayersNumberExeption("Invalid number of players");
             }
