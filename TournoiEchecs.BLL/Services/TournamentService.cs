@@ -37,6 +37,16 @@ namespace TournoiEchecs.BLL.Services
             _tournamentRepository.AddWithCategories(t);
         }
 
+        public List<Tournament> GetAll()
+        {
+            return _tournamentRepository.GetAll();
+        }
+
+        public Tournament GetById(int id)
+        {
+            return _tournamentRepository.GetOneById(id);
+        }
+
         public void Register(int? userId, int tournamentId)
         {
             if(userId is null)
