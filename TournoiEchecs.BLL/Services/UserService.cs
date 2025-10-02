@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TournoiEchecs.BLL.Exceptions.Tournament;
 using TournoiEchecs.DAL.Reopsitories;
 using TournoiEchecs.DL.Entities;
 
@@ -16,12 +17,28 @@ namespace TournoiEchecs.BLL.Services
         {
             _userRepository = userRepository;
         }
+
+        public List<User> GetAllUsers()
+        {
+            return _userRepository.GetAll();
+        }
+
         public void Register(User u)
         {
             if(_userRepository.ExistByPseudo(u.Pseudo) || _userRepository.ExistByEmail(u.Email))
             {
                 throw new Exception("User already exist !");
             }
+
+            if(u.Elo == null)
+            {
+                u.Elo = 1200;
+            }
+            else if(u.Elo < 0 || u.Elo > 3000)
+            {
+                throw new Exception("Error: Elo between 0 & 3000");
+            }
+
             u.Password = Argon2.Hash(u.Password);
             _userRepository.Add(u);
         }
