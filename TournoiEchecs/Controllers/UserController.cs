@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TournoiEchecs.BLL.Services;
+using TournoiEchecs.DAL.Reopsitories;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
 using TournoiEchecs.Extensions;
@@ -19,6 +20,16 @@ namespace TournoiEchecs.Controllers
         public UserController(UserService userService)
         {
             _userService = userService;
+        }
+
+        [Authorize(Roles = "Admin")]
+        public IActionResult Index()
+        {
+            List<User> users = _userService.GetAllUsers();
+            List<UserIndexDto> dtos = users
+                .Select(user => user.ToUserIndexDto())
+                .ToList();
+            return View(dtos);
         }
         public IActionResult Add()
         {

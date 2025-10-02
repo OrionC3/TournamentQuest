@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using TournoiEchecs.DL.Enums;
+@using TournoiEchecs.Extensions;
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -36,6 +38,12 @@
                         }
                         else
                         {
+                        @if(User.GetRole() == UserRole.Admin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Index">User list</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <form method="post" class="d-inline" asp-area="" asp-controller="User" asp-action="Logout">
                                 <button class="nav-link text-dark" type="submit">Logout</button>

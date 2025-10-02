@@ -8,6 +8,18 @@ namespace TournoiEchecs.Mappers
 {
     public static class UserMappers
     {
+
+        public static UserIndexDto ToUserIndexDto(this User u)
+        {
+            return new UserIndexDto()
+            {
+                Pseudo = u.Pseudo,
+                Email = u.Email,
+                BirthDate = u.BirthDate,
+                Gender = u.Gender,
+                Elo = u.Elo,
+            };
+        }
         public static User ToUser(this RegisterFormDto f)
         {
             return new User()

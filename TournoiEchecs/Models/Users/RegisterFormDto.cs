@@ -20,6 +20,7 @@ namespace TournoiEchecs.Models.Users
         [DataType(DataType.Date)]
         public DateTime BirthDate { get; set; }
         public Gender Gender { get; set; }
+
         public int Elo { get; set; }
     }
 }
