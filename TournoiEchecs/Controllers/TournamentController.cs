@@ -3,7 +3,9 @@ using TournoiEchecs.BLL.Exceptions.Tournament;
 using TournoiEchecs.BLL.Services;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
+using TournoiEchecs.Extensions;
 using TournoiEchecs.Mappers;
+using TournoiEchecs.Models.Categories;
 using TournoiEchecs.Models.Tournaments;
 
 namespace TournoiEchecs.Controllers
@@ -70,6 +72,20 @@ namespace TournoiEchecs.Controllers
                 }
             }
             return View(t);
+        }
+
+        [HttpGet("tournament/register/{id}")]
+        public IActionResult Register([FromRoute] int id)
+        {
+            try
+            {
+                _tournamentService.Register(User.IsConnected() ? User.GetId() : null, id);
+                return RedirectToAction("Index", "Home");
+            }
+            catch (PlayersNumberExeption ex)
+            {
+                return RedirectToAction("Index", "Home");
+            }
         }
     }
 }
