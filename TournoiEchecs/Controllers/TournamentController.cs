@@ -80,11 +80,11 @@ namespace TournoiEchecs.Controllers
             try
             {
                 _tournamentService.Register(User.IsConnected() ? User.GetId() : null, id);
-                return RedirectToAction("Index", "Home");
+                return View("RegistrationSuccess", _tournamentService.GetById(id).Name);
             }
-            catch (PlayersNumberExeption ex)
+            catch (TournamentException ex)
             {
-                return RedirectToAction("Index", "Home");
+                return View("RegistrationError", ex.Message);
             }
         }
     }
