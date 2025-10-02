@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using TournoiEchecs.DL.Enums;
 
 namespace TournoiEchecs.Models.Users
 {
@@ -18,9 +19,7 @@ namespace TournoiEchecs.Models.Users
         [DisplayName("Birth Date")]
         [DataType(DataType.Date)]
         public DateTime BirthDate { get; set; }
-        [Required]
-        [MaxLength(50)]
-        public string Gender { get; set; }
+        public Gender Gender { get; set; }
         public int Elo { get; set; }
     }
 }

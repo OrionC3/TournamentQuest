@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TournoiEchecs.BLL.Services;
 using TournoiEchecs.DL.Entities;
+using TournoiEchecs.DL.Enums;
 using TournoiEchecs.Mappers;
 using TournoiEchecs.Models.Users;
 
@@ -19,7 +20,8 @@ namespace TournoiEchecs.Controllers
         }
         public IActionResult Add()
         {
-            return View();
+            ViewData["Genders"] = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();
+            return View(new RegisterFormDto());
         }
 
         [HttpPost]
@@ -27,11 +29,13 @@ namespace TournoiEchecs.Controllers
         {
             if(!ModelState.IsValid)
             {
+                ViewData["Genders"] = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();
                 form.Password = "";
-                throw new Exception("Invalid form");
+                return View(form);
             }
 
             User user = form.ToUser();
+            user.Role = UserRole.User;
             _userService.Register(user);
 
             return RedirectToAction("Index", "Home");
@@ -59,6 +63,7 @@ namespace TournoiEchecs.Controllers
                                 ],
                             CookieAuthenticationDefaults.AuthenticationScheme)
                         );
+            Console.WriteLine(u.Role.ToString());
 
             HttpContext.SignInAsync(claims);
 
