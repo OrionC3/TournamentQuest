@@ -206,8 +206,23 @@ namespace TournoiEchecs.DAL.Reopsitories
                 connection.Open();
                 command.ExecuteNonQuery();
                 connection.Close();
+            }
+        }
 
+        public void UnregisterUser(int userId, int tournamentId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"DELETE FROM Tournament_User 
+                                        WHERE Tournament_Id = @tid AND User_Id = @uid;";
 
+                command.Parameters.AddWithValue("@tid", tournamentId);
+                command.Parameters.AddWithValue("@uid", userId);
+
+                connection.Open();
+                command.ExecuteNonQuery();
+                connection.Close();
             }
         }
     }

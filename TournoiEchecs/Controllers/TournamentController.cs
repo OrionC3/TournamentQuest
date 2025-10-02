@@ -80,7 +80,33 @@ namespace TournoiEchecs.Controllers
             try
             {
                 _tournamentService.Register(User.IsConnected() ? User.GetId() : null, id);
-                return View("RegistrationSuccess", _tournamentService.GetById(id).Name);
+                List<string> message = new()
+                {
+                    "You have been registered for the ",
+                    _tournamentService.GetById(id).Name,
+                    " tournament."
+                };
+                return View("RegistrationSuccess", message);
+            }
+            catch (TournamentException ex)
+            {
+                return View("RegistrationError", ex.Message);
+            }
+        }
+
+        [HttpGet("tournament/unregister/{id}")]
+        public IActionResult UnRegister([FromRoute] int id)
+        {
+            try
+            {
+                _tournamentService.Unregister(User.IsConnected() ? User.GetId() : null, id);
+                List<string> message = new()
+                {
+                    "You have been removed from the ",
+                    _tournamentService.GetById(id).Name,
+                    " tournament."
+                };
+                return View("RegistrationSuccess", message);
             }
             catch (TournamentException ex)
             {

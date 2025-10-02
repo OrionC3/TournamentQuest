@@ -70,10 +70,14 @@ namespace TournoiEchecs.BLL.Services
             {
                 throw new NullTournamentException($"Tournament with id {tournamentId} does not exist.");
             }
-
-            if (t.Status != DL.Enums.StatusEnum.WaitingPlayers || t.RegisteredNumber == t.MaxPlayers)
+            if(t.Status != DL.Enums.StatusEnum.WaitingPlayers)
             {
-                throw new PlayersNumberExeption("Tournament does not accept players.");
+                throw new TournamentStatusException($"This tournament status is {t.Status.ToString()}, thus it does not accept new players.");
+            }
+
+            if (t.RegisteredNumber == t.MaxPlayers)
+            {
+                throw new PlayersNumberExeption("Tournament does not accept more players.");
             }
 
             if (t.RegistrationEndDate <= DateTime.Now)
@@ -98,14 +102,40 @@ namespace TournoiEchecs.BLL.Services
 
             
             _tournamentRepository.RegisterUser(tournamentId,u.Id);
-            t.RegisteredNumber += 1;
+            t.RegisteredNumber++;
             _tournamentRepository.Update(t);
             
+        }
+        public void Unregister(int? userId, int tournamentId)
+        {
+            if (userId is null)
+            {
+                throw new NotLoggedException("You need to be logged in for this action.");
+            }
+            if (!_tournamentRepository.ExistsById(tournamentId))
+            {
+                throw new NullTournamentException($"Tournament with id {tournamentId} does not exist.");
+            }
+            if (_tournamentRepository.IsUserRegistered(tournamentId, (int)userId))
+            {
+                throw new AlreadyRegisteredException("You are not registered for this tournament.");
+            }
+
+            Tournament t = _tournamentRepository.GetOneById(tournamentId);
+            if(t.Status != DL.Enums.StatusEnum.WaitingPlayers)
+            {
+                throw new TournamentStatusException($"This tournament status is {t.Status.ToString()}, which does not allow to unregister.");
+            }
+
+            _tournamentRepository.UnregisterUser((int)userId, tournamentId);
+            t.RegisteredNumber--;
+            _tournamentRepository.Update(t);
         }
 
         public Tournament GetById(int id)
         {
             return _tournamentRepository.GetOneById(id);
         }
+
     }
 }

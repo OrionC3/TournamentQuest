@@ -1,4 +1,4 @@
-﻿@model string
+﻿@model List<string>
 @{
     ViewData["Title"] = "Add";
 }
@@ -6,7 +6,7 @@
 <div class="alert-success">
     <h1 class="text-center">Success !</h1>
 
-    <h4 class="text-center text-black">You have been registered for the <span class="fw-bold">@Model</span> tournament.</h4>
+    <h4 class="text-center text-black">@Model[0]<span class="fw-bold">@Model[1]</span> @Model[2]</h4>
 </div>
 <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
 <hr />
