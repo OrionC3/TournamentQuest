@@ -56,17 +56,17 @@ namespace TournoiEchecs.Controllers
             }
             catch (TournamentException ex)
             {
-                if (ex is PlayersNumberExeption)
+                if (ex is TournamentPlayersNumberExeption)
                 {
                     ModelState.AddModelError("MinPlayers", ex.Message);
                     ModelState.AddModelError("MaxPlayers", ex.Message);
                 }
-                if (ex is EloException)
+                if (ex is TournamentEloException)
                 {
                     ModelState.AddModelError("MinElo", ex.Message);
                     ModelState.AddModelError("MaxElo", ex.Message);
                 }
-                if (ex is RegistrationDateException)
+                if (ex is TournamentRegistrationDateException)
                 {
                     ModelState.AddModelError("RegistrationEndDate", ex.Message);
                 }

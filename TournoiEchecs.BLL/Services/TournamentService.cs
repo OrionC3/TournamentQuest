@@ -19,20 +19,20 @@ namespace TournoiEchecs.BLL.Services
         {
             if (t.MinPlayers > t.MaxPlayers || t.MinPlayers < 2)
             {
-                throw new PlayersNumberExeption("Invalid number of players");
+                throw new TournamentPlayersNumberExeption("Invalid number of players");
             }
             if ((t.MinElo is not null && t.MaxElo is not null) && t.MinElo > t.MaxElo)
             {
-                throw new EloException("Min elo cannot be higher than max elo");
+                throw new TournamentEloException("Min elo cannot be higher than max elo");
             }
             if(t.MinElo > 3000 || t.MaxElo > 3000 || t.MinElo < 0 || t.MaxElo < 0)
             {
-                throw new EloException("Elo value out of range (0 - 3000)");
+                throw new TournamentEloException("Elo value out of range (0 - 3000)");
             }
 
             if((t.RegistrationEndDate - DateTime.Now).Days <= t.MinPlayers)
             {
-                throw new RegistrationDateException("Registration limit date too soon");
+                throw new TournamentRegistrationDateException("Registration limit date too soon");
             }
             _tournamentRepository.AddWithCategories(t);
         }
@@ -41,7 +41,7 @@ namespace TournoiEchecs.BLL.Services
         {
             if(userId is null)
             {
-                throw new NotLoggedException("You need to be logged in for this action.");
+                throw new TournamentNotLoggedException("You need to be logged in for this action.");
             }
 
             Tournament? t = _tournamentRepository.GetOneByIdWithCategories(tournamentId);
@@ -77,27 +77,30 @@ namespace TournoiEchecs.BLL.Services
 
             if (t.RegisteredNumber == t.MaxPlayers)
             {
-                throw new PlayersNumberExeption("Tournament does not accept more players.");
+                throw new TournamentPlayersNumberExeption("Tournament does not accept more players.");
             }
 
             if (t.RegistrationEndDate <= DateTime.Now)
             {
-                throw new RegistrationDateException("Registration are closed.");
+                throw new TournamentRegistrationDateException("Registration are closed.");
             }
 
             if (t.Categories.FirstOrDefault(c => c.CategoryName == userCatName) is null)
             {
-                throw new CategoryFitException("You does not fit in tournament category/categories.");
+                throw new TournamentCategoryFitException("You does not fit in tournament category/categories.");
             }
-
+            if(t.WomenOnly && u.Gender != DL.Enums.Gender.Female)
+            {
+                throw new TournamentGenderException("This tournament is reserved for women.");
+            }
             if((t.MinElo is not null && u.Elo < t.MinElo) || (t.MaxElo is not null && u.Elo > t.MaxElo))
             {
-                throw new EloException("Your ELO is not in the range !");
+                throw new TournamentEloException("Your ELO is not in the range !");
             }
 
             if(_tournamentRepository.IsUserRegistered(tournamentId, u.Id))
             {
-                throw new AlreadyRegisteredException("You are already registered for this tournament.");
+                throw new TournamentAlreadyRegisteredException("You are already registered for this tournament.");
             }
 
             
@@ -110,15 +113,15 @@ namespace TournoiEchecs.BLL.Services
         {
             if (userId is null)
             {
-                throw new NotLoggedException("You need to be logged in for this action.");
+                throw new TournamentNotLoggedException("You need to be logged in for this action.");
             }
             if (!_tournamentRepository.ExistsById(tournamentId))
             {
                 throw new NullTournamentException($"Tournament with id {tournamentId} does not exist.");
             }
-            if (_tournamentRepository.IsUserRegistered(tournamentId, (int)userId))
+            if (!_tournamentRepository.IsUserRegistered(tournamentId, (int)userId))
             {
-                throw new AlreadyRegisteredException("You are not registered for this tournament.");
+                throw new TournamentAlreadyRegisteredException("You are not registered for this tournament.");
             }
 
             Tournament t = _tournamentRepository.GetOneById(tournamentId);
