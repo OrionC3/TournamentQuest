@@ -66,6 +66,7 @@ namespace TournoiEchecs.Controllers
                                 ],
                             CookieAuthenticationDefaults.AuthenticationScheme)
                         );
+            Console.WriteLine(u.Role.ToString());
 
             HttpContext.SignInAsync(claims);
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TournoiEchecs.BLL.Exceptions.Tournament;
 using TournoiEchecs.BLL.Services;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
@@ -35,21 +36,40 @@ namespace TournoiEchecs.Controllers
                 ViewData["Categories"] = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
                 return View(t);
             }
-            Tournament tournament = t.ToTournament();
+            try
+            {
+                Tournament tournament = t.ToTournament();
 
-            tournament.RegisteredNumber = 0;
-            tournament.Status = StatusEnum.WaitingPlayers;
-            tournament.CreatedDate = DateTime.Now;
-            tournament.UpdateDate = tournament.CreatedDate;
+                tournament.RegisteredNumber = 0;
+                tournament.Status = StatusEnum.WaitingPlayers;
+                tournament.CreatedDate = DateTime.Now;
+                tournament.UpdateDate = tournament.CreatedDate;
 
-            List<CategoryDto> categoriesDto = t.Categories.Where(c => c.IsSelected).ToList();
+                List<CategoryDto> categoriesDto = t.Categories.Where(c => c.IsSelected).ToList();
 
-            tournament.Categories = categoriesDto.Select(c => c.ToCategory()).ToList();
+                tournament.Categories = categoriesDto.Select(c => c.ToCategory()).ToList();
 
-            _tournamentService.Add(tournament);
-
-
-            return RedirectToAction("Index", "Home");
+                _tournamentService.Add(tournament);
+                return RedirectToAction("Index", "Home");
+            }
+            catch (TournamentException ex)
+            {
+                if (ex is PlayersNumberExeption)
+                {
+                    ModelState.AddModelError("MinPlayers", ex.Message);
+                    ModelState.AddModelError("MaxPlayers", ex.Message);
+                }
+                if (ex is EloException)
+                {
+                    ModelState.AddModelError("MinElo", ex.Message);
+                    ModelState.AddModelError("MaxElo", ex.Message);
+                }
+                if (ex is RegistrationDateException)
+                {
+                    ModelState.AddModelError("RegistrationEndDate", ex.Message);
+                }
+            }
+            return View(t);
         }
     }
 }

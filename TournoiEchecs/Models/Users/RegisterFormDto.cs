@@ -19,8 +19,6 @@ namespace TournoiEchecs.Models.Users
         [DisplayName("Birth Date")]
         [DataType(DataType.Date)]
         public DateTime BirthDate { get; set; }
-        [Required]
-        [MaxLength(50)]
         public Gender Gender { get; set; }
         public int Elo { get; set; }
     }
