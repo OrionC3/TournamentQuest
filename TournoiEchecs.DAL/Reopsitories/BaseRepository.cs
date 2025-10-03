@@ -32,7 +32,7 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public Tclass GetOneById(Tid id)
+        public Tclass GetOneById(int id) //         public Tclass GetOneById(Tid id)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
@@ -62,14 +62,17 @@ namespace TournoiEchecs.DAL.Reopsitories
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
             {
-                command.CommandText = @$"Delete 
+                command.CommandText = @$"DELETE 
                                         FROM {TableName}
                                         WHERE {ColumnIdName} = @Id";
 
                 command.Parameters.AddWithValue("@Id", id);
+
                 connection.Open();
 
-                command.ExecuteScalar();
+                command.ExecuteNonQuery();
+
+                connection.Close();
             }
         }
 

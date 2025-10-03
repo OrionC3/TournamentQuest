@@ -93,6 +93,14 @@ namespace TournoiEchecs.Controllers
             return View(t);
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        public IActionResult Delete([FromRoute] int id)
+        {
+            _tournamentService.Delete(id);
+            return RedirectToAction("Index", "Tournament");
+        }
+
         [HttpGet("tournament/register/{id}")]
         public IActionResult Register([FromRoute] int id)
         {

@@ -92,6 +92,12 @@
             <td>
                 <a asp-controller="Tournament" asp-action="Details" asp-route-id="@item.Id">Details</a>
             </td>
+            <td>
+                @* <a asp-controller="Tournament" asp-action="Delete" asp-route="Index">Delete</a> *@
+                <form class="d-inline" method="post" asp-controller="Tournament" asp-action="Delete" asp-route-id="@item.Id">
+                    <button type="submit" class="btn btn-danger" >Delete </button>
+                </form>
+            </td>
         </tr>
 }
     </tbody>
