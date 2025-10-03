@@ -1,6 +1,6 @@
 ﻿namespace TournoiEchecs.DL.Entities
 {
-    public class TournamentRound
+    public class TournamentEncounter
     {
         public int Id { get; set; }
         public int Tournament_Id { get; set; } 

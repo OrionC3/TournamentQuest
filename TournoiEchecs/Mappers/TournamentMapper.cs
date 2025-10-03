@@ -31,14 +31,8 @@ namespace TournoiEchecs.Mappers
                 Name = t.Name,
                 Location = t.Location,
                 RegisteredNumber = t.RegisteredNumber,
-                MinPlayers = t.MinPlayers,
-                MaxPlayers = t.MaxPlayers,
-                MinElo = t.MinElo,
-                MaxElo = t.MaxElo,
+                CurrentRound = t.CurrentRound,
                 Status = t.Status,
-                WomenOnly = t.WomenOnly,
-                RegistrationEndDate = t.RegistrationEndDate,
-                CurrentRound = t.CurrentRound
             };
         }
         public static TournamentFormDto ToTournamentFormDto(this Tournament t)

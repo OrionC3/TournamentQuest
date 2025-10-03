@@ -5,5 +5,6 @@
         Draw,
         User1Win,
         User2Win,
+        NotPlayed,
     }
 }

@@ -1,0 +1,94 @@
+﻿@model TournoiEchecs.Models.Tournaments.TournamentDetailsDto
+@using TournoiEchecs.DL.Enums;
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+
+    <hr />
+    <div class="row">
+        <h2>@Model.Name</h2>
+        <div class="col-sm-12">TOURS</div>
+        <div class="col-sm-6">
+            <h3>Tableau des scores</h3>
+            <table class="table">
+                <th>Position</th>
+                <th>Name</th>
+                <th>Games</th>
+                <th>Victories</th>
+                <th>Draws</th>
+                <th>Loses</th>
+                <th>Score</th>
+                @{
+                    int position = 1;
+                }
+                @foreach (var u in Model.Players)
+                {
+                    <tr>
+                        <td>@position</td>
+
+                        <td>@u.Pseudo</td>
+
+                        <td>@u.PlayedRounds</td>
+
+                        <td>@u.Wins</td>
+
+                        <td>@u.Draws</td>
+
+                        <td>@u.Loses</td>
+
+                        <td>@u.Score</td>
+                    </tr>
+                    position++;
+                }
+
+            </table>
+        </div>
+        <div class="col-sm-1"></div>
+        <div class="col-sm-4 row">
+            <h3>Rencontres</h3>
+            @foreach (var e in Model.Encounters)
+            {
+                <div class="col-sm-12">
+                    <div>
+                        <span class="me-5">@Model.Players.Single(p => p.Id == e.User1Id).Pseudo</span> <span class="fw-bold">VS</span>
+                        <span class="ms-5 me-5">@Model.Players.Single(p => p.Id == e.User2Id).Pseudo</span>
+                    </div>
+                    @if ((int)ViewData["CurrentEncounter"] != e.Id)
+                    {
+                        @if (e.Winner is null)
+                        {
+                            <span>Not played</span>
+                        }
+                        else if (e.Winner == 0)
+                        {
+                            <span>Draw</span>
+                        }
+                        else if (e.Winner == 1)
+                        {
+                            <span>@Model.Players.Single(p => p.Id == e.User1Id).Pseudo Wins</span>
+
+                        }
+                        else if (e.Winner == 2)
+                        {
+                            <span>@Model.Players.Single(p => p.Id == e.User2Id).Pseudo Wins</span>
+                        }
+                    }
+                    else
+                    {
+                        <form class="d-inline" asp-controller="Tournament" asp-action="EditScore" method="post" asp-route-tid="@Model.Id" asp-route-eid="@e.Id">
+                            <select class="d-inline" name="winner" asp-for="@e.Winner" asp-items="@(Html.GetEnumSelectList<WinnerValues>())"></select>
+                            <button class="btn btn-primary" type="submit">Validate</button>
+                        </form>
+                    }
+                </div>
+                <hr />
+            }
+        </div>
+    </div>
+</div>
+

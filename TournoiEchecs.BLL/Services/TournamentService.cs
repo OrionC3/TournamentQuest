@@ -168,7 +168,7 @@ namespace TournoiEchecs.BLL.Services
         public void NextRound(int tournamentId)
         {
             Tournament t = _tournamentRepository.GetOneById(tournamentId);
-            List<TournamentRound> tr = _tournamentRepository.GetTournamentRounds(tournamentId, t.CurrentRound);
+            List<TournamentEncounter> tr = _tournamentRepository.GetOneRoundEncounters(tournamentId, t.CurrentRound);
             if (tr.Where(r => r.Winner == null).ToList().Count() > 0)
             {
                 throw new TournamentUnfinishedRoundException("Round is not over, one or more encounter(s) have not been played.");
@@ -181,15 +181,28 @@ namespace TournoiEchecs.BLL.Services
             t.CurrentRound++;
             _tournamentRepository.Update(t);
         }
-        public void EditEncounterResult(int encounterId, byte winner)
+        public void EditEncounterResult(int encounterId, byte? winner)
         {
             _tournamentRepository.EditEncounterResult(encounterId, winner); 
         }
+        public List<TournamentEncounter> GetEncounters(int tournamentId, int? currentRound = null)
+        {
+            return _tournamentRepository.GetTournamentEncounters(tournamentId, currentRound);
+        }
+        public List<TournamentEncounter> GetOneRoundEncounters(int tournamentId, int round)
+        {
+            return _tournamentRepository.GetOneRoundEncounters(tournamentId,round);
+        }
 
-        private List<TournamentRound> GenerateTournament(int tournamentId)
+        public List<User> GetTournamentUsers(int tournamentId)
+        {
+            return _tournamentRepository.GetTournamentUsers(tournamentId);  
+        }
+
+        private List<TournamentEncounter> GenerateTournament(int tournamentId)
         {
             List<User> players = _tournamentRepository.GetTournamentUsers(tournamentId);
-            List<TournamentRound> rounds = [];
+            List<TournamentEncounter> rounds = [];
 
             Console.WriteLine("Tournoi Round-Robin Aller-Retour\n");
 
@@ -223,7 +236,7 @@ namespace TournoiEchecs.BLL.Services
                     User p1 = players[index1];
                     User p2 = players[index2];
 
-                    rounds.Add(new TournamentRound()
+                    rounds.Add(new TournamentEncounter()
                     {
                         Tournament_Id = tournamentId,
                         User1Id = p1.Id,
@@ -234,6 +247,7 @@ namespace TournoiEchecs.BLL.Services
             }
             return rounds.OrderBy(r => r.Round).ToList();            
         }
+
 
     }
 }
