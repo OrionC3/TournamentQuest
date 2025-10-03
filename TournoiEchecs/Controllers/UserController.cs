@@ -29,6 +29,8 @@ namespace TournoiEchecs.Controllers
                 .ToList();
             return View(dtos);
         }
+
+        [Authorize(Roles = "Admin")]
         public IActionResult Add()
         {
             ViewData["Genders"] = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();
