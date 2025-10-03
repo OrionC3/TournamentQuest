@@ -148,5 +148,25 @@ namespace TournoiEchecs.Controllers
             _tournamentService.Start(id);
             return RedirectToAction("Index", "Tournament");
         }
+        [Authorize(Roles = "Admin")]
+        [HttpGet("tournament/nextRound/{id}")]
+        public IActionResult NextRound([FromRoute] int id)
+        {
+            _tournamentService.NextRound(id);
+            return RedirectToAction("Index", "Tournament");
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("tournament/editScore/{encounterId}")]
+        public IActionResult EditScore([FromRoute] int encounterId, [FromForm] WinnerValues winner)
+        {
+            if (!ModelState.IsValid)
+            {
+                //redirect to encounter details with an error
+            }
+            _tournamentService.EditEncounterResult(encounterId, (byte)winner);
+            return RedirectToAction("Index", "Tournament");
+        }
+
     }
 }

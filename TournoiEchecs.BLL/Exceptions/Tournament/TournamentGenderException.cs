@@ -1,7 +1,7 @@
 ﻿
 namespace TournoiEchecs.BLL.Exceptions.Tournament
 {
-    internal class TournamentGenderException : TournamentException
+    public class TournamentGenderException : TournamentException
     {
         public TournamentGenderException()
         {
