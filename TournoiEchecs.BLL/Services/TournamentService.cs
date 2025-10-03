@@ -155,11 +155,5 @@ namespace TournoiEchecs.BLL.Services
             t.RegisteredNumber--;
             _tournamentRepository.Update(t);
         }
-
-        public Tournament GetById(int id)
-        {
-            return _tournamentRepository.GetOneById(id);
-        }
-
     }
 }
