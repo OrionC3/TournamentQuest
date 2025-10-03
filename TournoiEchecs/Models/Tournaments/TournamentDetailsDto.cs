@@ -1,6 +1,8 @@
 ﻿using System.ComponentModel;
 using TournoiEchecs.DL.Enums;
 using TournoiEchecs.Models.Categories;
+using TournoiEchecs.Models.TournamentEncounters;
+using TournoiEchecs.Models.Users;
 
 namespace TournoiEchecs.Models.Tournaments
 {
@@ -12,20 +14,10 @@ namespace TournoiEchecs.Models.Tournaments
 
         [DisplayName("Registered Players ")]
         public int RegisteredNumber { get; set; }
-        [DisplayName("Minimum number of players")]
-        public int MinPlayers { get; set; }
-        [DisplayName("Maximum number of players")]
-        public int MaxPlayers { get; set; }
-        [DisplayName("Maximum ELO")]
-        public int? MinElo { get; set; }
-        [DisplayName("Maximum ELO")]
-        public int? MaxElo { get; set; }
-        [DisplayName("Women only ?")]
+        [DisplayName("Minimum number of players")]       
         public StatusEnum Status { get; set; }
         public int CurrentRound { get; set; }
-        public bool WomenOnly { get; set; }
-        [DisplayName("End of Registration")]
-        public DateTime RegistrationEndDate { get; set; }
-        public List<CategoryDto> Categories { get; set; }
+        public List<UserPlayerDto> Players { get; set; } = null!;
+        public List<TournamentEncounterDto> Encounters { get; set; } = null!;  
     }
 }

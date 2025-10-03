@@ -7,7 +7,9 @@ using TournoiEchecs.DL.Enums;
 using TournoiEchecs.Extensions;
 using TournoiEchecs.Mappers;
 using TournoiEchecs.Models.Categories;
+using TournoiEchecs.Models.TournamentEncounters;
 using TournoiEchecs.Models.Tournaments;
+using TournoiEchecs.Models.Users;
 
 namespace TournoiEchecs.Controllers
 {
@@ -35,8 +37,27 @@ namespace TournoiEchecs.Controllers
         [HttpGet("tournament/details/{id}")]
         public IActionResult Details([FromRoute] int id)
         {
-            TournamentDetailsDto tournament = _tournamentService.GetById(id).ToTournamentDetailsDto();
-            return View(tournament);
+            Tournament t = _tournamentService.GetById(id);
+            
+            List<TournamentEncounter> encountersUpToNow = _tournamentService.GetEncounters(t.Id, t.CurrentRound);
+            List<TournamentEncounterDto> encountersThisRound = _tournamentService.GetOneRoundEncounters(t.Id, t.CurrentRound).Select(e => e.ToTournamentEncounterDto()).ToList();
+            List<User> users = _tournamentService.GetTournamentUsers(t.Id);
+            List<UserPlayerDto> players = [];
+            foreach (var u in users)
+            {
+                UserPlayerDto p = u.ToUserPlayerDto();
+                p.Wins = encountersUpToNow.Where(e => (e.User1Id == p.Id && e.Winner == 1) || (e.User2Id == p.Id && e.Winner == 2)).ToList().Count;
+                p.Loses = encountersUpToNow.Where(e => (e.User1Id == p.Id && e.Winner == 2) || (e.User2Id == p.Id && e.Winner == 1)).ToList().Count;
+                p.Draws = encountersUpToNow.Where(e => (e.User1Id == p.Id || e.User2Id == p.Id) && e.Winner == 0).ToList().Count;
+
+                players.Add(p);
+            }
+
+            TournamentDetailsDto dto = t.ToTournamentDetailsDto();
+            dto.Players = players.OrderBy(p => p.Score).ThenBy(p => p.Wins).ThenBy(p => p.Draws).ToList();
+            dto.Encounters = encountersThisRound;
+
+            return View(dto);
         }
 
         [Authorize(Roles = "Admin")]
@@ -100,7 +121,7 @@ namespace TournoiEchecs.Controllers
             _tournamentService.Delete(id);
             return RedirectToAction("Index", "Tournament");
         }
-
+        [Authorize]
         [HttpGet("tournament/register/{id}")]
         public IActionResult Register([FromRoute] int id)
         {
@@ -120,7 +141,7 @@ namespace TournoiEchecs.Controllers
                 return View("RegistrationError", ex.Message);
             }
         }
-
+        [Authorize]
         [HttpGet("tournament/unregister/{id}")]
         public IActionResult UnRegister([FromRoute] int id)
         {
@@ -155,17 +176,45 @@ namespace TournoiEchecs.Controllers
             _tournamentService.NextRound(id);
             return RedirectToAction("Index", "Tournament");
         }
+        [Authorize(Roles = "Admin")]
+        [HttpGet("tournament/editScore/{tId}/{eId}")]
+        public IActionResult EditScore([FromRoute] int tId, [FromRoute] int eId)
+        {
+            Tournament t = _tournamentService.GetById(tId);
+
+            List<TournamentEncounter> encountersUpToNow = _tournamentService.GetEncounters(t.Id, t.CurrentRound);
+            List<TournamentEncounterDto> encountersThisRound = _tournamentService.GetOneRoundEncounters(t.Id, t.CurrentRound).Select(e => e.ToTournamentEncounterDto()).ToList();
+            List<User> users = _tournamentService.GetTournamentUsers(t.Id);
+            List<UserPlayerDto> players = [];
+            foreach (var u in users)
+            {
+                UserPlayerDto p = u.ToUserPlayerDto();
+                p.Wins = encountersUpToNow.Where(e => (e.User1Id == p.Id && e.Winner == 1) && (e.User2Id == p.Id && e.Winner == 2)).ToList().Count;
+                p.Loses = encountersUpToNow.Where(e => (e.User1Id == p.Id && e.Winner == 2) && (e.User2Id == p.Id && e.Winner == 1)).ToList().Count;
+                p.Draws = encountersUpToNow.Where(e => (e.User1Id == p.Id || e.User2Id == p.Id) && e.Winner == 0).ToList().Count;
+
+                players.Add(p);
+            }
+
+            TournamentDetailsDto dto = t.ToTournamentDetailsDto();
+            dto.Players = players.OrderBy(p => p.Score).ThenBy(p => p.Wins).ThenBy(p => p.Draws).ToList();
+            dto.Encounters = encountersThisRound;
+            ViewData["CurrentEncounter"] = eId;
+            ViewData["WinnerVals"] = Enum.GetValues(typeof(WinnerValues)).Cast<WinnerValues>().ToList();
+            return View(dto);
+        }
 
         [Authorize(Roles = "Admin")]
-        [HttpPost("tournament/editScore/{encounterId}")]
-        public IActionResult EditScore([FromRoute] int encounterId, [FromForm] WinnerValues winner)
+        [HttpPost("tournament/editScore/{tId}/{eId}")]
+        public IActionResult EditScore([FromRoute]int tId, [FromRoute] int eId, [FromForm] WinnerValues winner)
         {
             if (!ModelState.IsValid)
             {
                 //redirect to encounter details with an error
             }
-            _tournamentService.EditEncounterResult(encounterId, (byte)winner);
-            return RedirectToAction("Index", "Tournament");
+            byte? winnerVal = winner == WinnerValues.NotPlayed ? null : (byte)winner;
+            _tournamentService.EditEncounterResult(eId, winnerVal);
+            return RedirectToAction("Details", "Tournament", new { id = tId });
         }
 
     }
