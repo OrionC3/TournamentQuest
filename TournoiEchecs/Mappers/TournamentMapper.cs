@@ -12,11 +12,13 @@ namespace TournoiEchecs.Mappers
                 Id = t.Id,
                 Name = t.Name,
                 Location = t.Location,
+                RegisteredNumber = t.RegisteredNumber,
                 MinPlayers = t.MinPlayers,
                 MaxPlayers = t.MaxPlayers,
                 MinElo = t.MinElo,
                 MaxElo = t.MaxElo,
                 Status = t.Status,
+                WomenOnly = t.WomenOnly,
                 RegistrationEndDate = t.RegistrationEndDate,
                 CurrentRound = t.CurrentRound
             };
@@ -28,11 +30,13 @@ namespace TournoiEchecs.Mappers
                 Id = t.Id,
                 Name = t.Name,
                 Location = t.Location,
+                RegisteredNumber = t.RegisteredNumber,
                 MinPlayers = t.MinPlayers,
                 MaxPlayers = t.MaxPlayers,
                 MinElo = t.MinElo,
                 MaxElo = t.MaxElo,
                 Status = t.Status,
+                WomenOnly = t.WomenOnly,
                 RegistrationEndDate = t.RegistrationEndDate,
                 CurrentRound = t.CurrentRound
             };
