@@ -30,11 +30,10 @@ namespace TournoiEchecs.Controllers
             return View(dtos);
         }
 
-        [Authorize(Roles = "Admin")]
         public IActionResult Add()
         {
             ViewData["Genders"] = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();
-            return View(new RegisterFormDto());
+            return View(new RegisterFormDto() { BirthDate = DateTime.UtcNow});
         }
 
         [HttpPost]
