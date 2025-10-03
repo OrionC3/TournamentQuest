@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Formats.Asn1;
 using System.Security.Cryptography;
+using System.Text;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
 
@@ -46,6 +47,34 @@ namespace TournoiEchecs.DAL.Reopsitories
                     }
                     return t;
                 }
+            }
+        }
+
+        public override void DeleteById(int id)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"DELETE 
+                                        FROM Tournament_User
+                                        WHERE Tournament_Id = @Id;";
+                command.CommandText += @$"DELETE 
+                                        FROM Tournament_Category
+                                        WHERE Tournament_Id = @Id;";
+                command.CommandText += @$"DELETE 
+                                        FROM Round_Encounter
+                                        WHERE Tournament_Id = @Id;";
+                command.CommandText += @$"DELETE 
+                                        FROM {TableName}
+                                        WHERE {ColumnIdName} = @Id;";
+
+                command.Parameters.AddWithValue("@Id", id);
+
+                connection.Open();
+
+                command.ExecuteNonQuery();
+
+                connection.Close();
             }
         }
 
@@ -292,14 +321,18 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public List<TournamentRound> GetTournamentRounds(int tournamentId)
+        public List<TournamentRound> GetTournamentRounds(int tournamentId, int? round = null)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
             {
                 command.CommandText = @$"SELECT * FROM Round_Encounter 
-                                        WHERE Tournament_Id = @id
-                                        ";
+                                        WHERE Tournament_Id = @id";
+                if(round is not null)
+                {
+                    command.CommandText += " AND Round = @round";
+                    command.Parameters.AddWithValue("@round", round);
+                }
 
                 command.Parameters.AddWithValue("@Id", tournamentId);
                 connection.Open();
@@ -316,11 +349,32 @@ namespace TournoiEchecs.DAL.Reopsitories
                             User1Id = (int)reader["User1_Id"],
                             User2Id = (int)reader["User2_Id"],
                             Round = (int)reader["Round"],
+                            Winner = reader["Winner"] == DBNull.Value ? null : (byte)reader["Winner"],
 
                         });
                     }
                     return rounds;
                 }
+            }
+        }
+
+        public void EditEncounterResult(int id, byte winner)
+        {
+            using (SqlConnection connection = new(_connectionString))
+            using (SqlCommand cmd = connection.CreateCommand())
+            {
+                cmd.CommandText = @$"UPDATE Round_Encounter
+                                    SET
+                                        Winner = @winner,                                        
+                                        WHERE Id = @id ";
+
+                cmd.Parameters.AddWithValue("@id", id);
+                cmd.Parameters.AddWithValue("@winner", winner);
+                
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+                connection.Close();
             }
         }
     }

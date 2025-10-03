@@ -165,6 +165,26 @@ namespace TournoiEchecs.BLL.Services
             t.Status = DL.Enums.StatusEnum.Running;
             _tournamentRepository.Update(t);
         }
+        public void NextRound(int tournamentId)
+        {
+            Tournament t = _tournamentRepository.GetOneById(tournamentId);
+            List<TournamentRound> tr = _tournamentRepository.GetTournamentRounds(tournamentId, t.CurrentRound);
+            if (tr.Where(r => r.Winner == null).ToList().Count() > 0)
+            {
+                throw new TournamentUnfinishedRoundException("Round is not over, one or more encounter(s) have not been played.");
+            }
+            if(t.CurrentRound + 1 > (t.RegisteredNumber - 1) * 2)
+            {
+                throw new TournamentLastRoundException("This is the last round.");
+            }
+
+            t.CurrentRound++;
+            _tournamentRepository.Update(t);
+        }
+        public void EditEncounterResult(int encounterId, byte winner)
+        {
+            _tournamentRepository.EditEncounterResult(encounterId, winner); 
+        }
 
         private List<TournamentRound> GenerateTournament(int tournamentId)
         {
@@ -214,5 +234,6 @@ namespace TournoiEchecs.BLL.Services
             }
             return rounds.OrderBy(r => r.Round).ToList();            
         }
+
     }
 }
