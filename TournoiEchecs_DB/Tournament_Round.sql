@@ -1,0 +1,9 @@
+﻿CREATE TABLE [dbo].[Round_Encounter]
+(
+	[Id] INT NOT NULL PRIMARY KEY,
+	[Tournament_Id] INT NOT NULL FOREIGN KEY REFERENCES Tournament(Id),
+	[Round] INT NOT NULL,
+	[User1_Id] INT NOT NULL FOREIGN KEY REFERENCES [User_](Id),
+	[User2_Id] INT NOT NULL FOREIGN KEY REFERENCES [User_](Id),
+	[Winner] TINYINT
+)

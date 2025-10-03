@@ -103,10 +103,10 @@ namespace TournoiEchecs.DAL.Reopsitories
             using (SqlConnection connection = new(_connectionString))
             using (SqlCommand cmd = connection.CreateCommand())
             {
-                cmd.CommandText = @$"INSERT INTO {TableName}
+                cmd.CommandText = @$"UPDATE {TableName}
                                     SET
                                         NAME = @name,
-                                        LOCATION, @location,
+                                        LOCATION = @location,
                                         REGISTERED_NUMBER = @registeredNumber,
                                         MIN_PLAYERS = @minPlayers,
                                         MAX_PLAYERS = @maxPlayers,
@@ -118,7 +118,7 @@ namespace TournoiEchecs.DAL.Reopsitories
                                         REGISTRATION_END_DATE = @registrationEndDate,
                                         CREATED_DATE = @createdDate,
                                         UPDATE_DATE = @updateDate
-                                    WHERE ID = @id;";
+                                        WHERE ID = @id;";
 
                 cmd.Parameters.AddWithValue("@id", t.Id);
                 cmd.Parameters.AddWithValue("@name", t.Name);
@@ -126,9 +126,9 @@ namespace TournoiEchecs.DAL.Reopsitories
                 cmd.Parameters.AddWithValue("@registeredNumber", t.RegisteredNumber);
                 cmd.Parameters.AddWithValue("@minPlayers", t.MinPlayers);
                 cmd.Parameters.AddWithValue("@maxPlayers", t.MaxPlayers);
-                cmd.Parameters.AddWithValue("@minElo", t.MinElo);
-                cmd.Parameters.AddWithValue("@maxElo", t.MaxElo);
-                cmd.Parameters.AddWithValue("@status", t.Status);
+                cmd.Parameters.AddWithValue("@minElo", t.MinElo == null ? DBNull.Value : t.MinElo);
+                cmd.Parameters.AddWithValue("@maxElo", t.MaxElo == null ? DBNull.Value : t.MaxElo);
+                cmd.Parameters.AddWithValue("@status", t.Status.ToString());
                 cmd.Parameters.AddWithValue("@currentRound", t.CurrentRound);
                 cmd.Parameters.AddWithValue("@womenOnly", t.WomenOnly);
                 cmd.Parameters.AddWithValue("@RegistrationEndDate", t.RegistrationEndDate);
@@ -206,8 +206,23 @@ namespace TournoiEchecs.DAL.Reopsitories
                 connection.Open();
                 command.ExecuteNonQuery();
                 connection.Close();
+            }
+        }
 
+        public void UnregisterUser(int userId, int tournamentId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"DELETE FROM Tournament_User 
+                                        WHERE Tournament_Id = @tid AND User_Id = @uid;";
 
+                command.Parameters.AddWithValue("@tid", tournamentId);
+                command.Parameters.AddWithValue("@uid", userId);
+
+                connection.Open();
+                command.ExecuteNonQuery();
+                connection.Close();
             }
         }
     }

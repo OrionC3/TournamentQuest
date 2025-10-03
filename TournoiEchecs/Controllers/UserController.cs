@@ -4,10 +4,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TournoiEchecs.BLL.Services;
-using TournoiEchecs.DAL.Reopsitories;
 using TournoiEchecs.DL.Entities;
 using TournoiEchecs.DL.Enums;
-using TournoiEchecs.Extensions;
 using TournoiEchecs.Mappers;
 using TournoiEchecs.Models.Users;
 
