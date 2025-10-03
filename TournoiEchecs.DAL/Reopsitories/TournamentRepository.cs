@@ -291,7 +291,7 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public void AddTournamentRounds(List<TournamentRound> tournamentRounds)
+        public void AddTournamentRounds(List<TournamentEncounter> tournamentRounds)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
@@ -321,28 +321,25 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public List<TournamentRound> GetTournamentRounds(int tournamentId, int? round = null)
+        public List<TournamentEncounter> GetOneRoundEncounters(int tournamentId, int round )
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
             {
                 command.CommandText = @$"SELECT * FROM Round_Encounter 
-                                        WHERE Tournament_Id = @id";
-                if(round is not null)
-                {
-                    command.CommandText += " AND Round = @round";
-                    command.Parameters.AddWithValue("@round", round);
-                }
-
+                                        WHERE Tournament_Id = @id            
+                                        AND Round = @round";
+                    
+                command.Parameters.AddWithValue("@round", round); 
                 command.Parameters.AddWithValue("@Id", tournamentId);
                 connection.Open();
 
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    List<TournamentRound> rounds = [];
+                    List<TournamentEncounter> rounds = [];
                     while (reader.Read())
                     {
-                        rounds.Add(new TournamentRound()
+                        rounds.Add(new TournamentEncounter()
                         {
                             Id = (int)reader["ID"],
                             Tournament_Id = (int)reader["Tournament_Id"],
@@ -358,23 +355,61 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public void EditEncounterResult(int id, byte winner)
+
+        public void EditEncounterResult(int id, byte? winner)
         {
             using (SqlConnection connection = new(_connectionString))
             using (SqlCommand cmd = connection.CreateCommand())
             {
                 cmd.CommandText = @$"UPDATE Round_Encounter
                                     SET
-                                        Winner = @winner,                                        
+                                        Winner = @winner                                        
                                         WHERE Id = @id ";
 
                 cmd.Parameters.AddWithValue("@id", id);
-                cmd.Parameters.AddWithValue("@winner", winner);
+                cmd.Parameters.AddWithValue("@winner", winner is null ? DBNull.Value : winner);
                 
 
                 connection.Open();
                 cmd.ExecuteNonQuery();
                 connection.Close();
+            }
+        }
+
+        public List<TournamentEncounter> GetTournamentEncounters(int tournamentId, int? currentRound = null)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT * FROM Round_Encounter 
+                                        WHERE Tournament_Id = @id";
+                if(currentRound is not null)
+                {
+                    command.CommandText += " AND Round <= @currentRound";
+                    command.Parameters.AddWithValue("@currentRound", currentRound);
+                }
+
+                command.Parameters.AddWithValue("@Id", tournamentId);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    List<TournamentEncounter> rounds = [];
+                    while (reader.Read())
+                    {
+                        rounds.Add(new TournamentEncounter()
+                        {
+                            Id = (int)reader["ID"],
+                            Tournament_Id = (int)reader["Tournament_Id"],
+                            User1Id = (int)reader["User1_Id"],
+                            User2Id = (int)reader["User2_Id"],
+                            Round = (int)reader["Round"],
+                            Winner = reader["Winner"] == DBNull.Value ? null : (byte)reader["Winner"],
+
+                        });
+                    }
+                    return rounds;
+                }
             }
         }
     }

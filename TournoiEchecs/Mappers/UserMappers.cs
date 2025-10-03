@@ -45,5 +45,14 @@ namespace TournoiEchecs.Mappers
                 Elo = u.Elo,
             };
         }
+
+        public static UserPlayerDto ToUserPlayerDto(this User u)
+        {
+            return new UserPlayerDto()
+            {
+                Id = u.Id,
+                Pseudo = u.Pseudo,
+            };
+        }
     }
 }
