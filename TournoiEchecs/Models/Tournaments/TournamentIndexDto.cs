@@ -18,9 +18,9 @@ namespace TournoiEchecs.Models.Tournaments
         public int? MinElo { get; set; }
         [DisplayName("Maximum ELO")]
         public int? MaxElo { get; set; }
-        [DisplayName("Women only ?")]
         public StatusEnum Status { get; set; }
         public int CurrentRound { get; set; }
+        [DisplayName("Women only ?")]
         public bool WomenOnly { get; set; }
         [DisplayName("End of Registration")]
         public DateTime RegistrationEndDate { get; set; }
