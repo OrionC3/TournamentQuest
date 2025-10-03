@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Operations Version="1.0" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+  <Operation Name="Rename Refactor" Key="de36569d-a210-418c-825e-06ae69f49797" ChangeDateTime="09/30/2025 09:25:13">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[Registered_Nubmer]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Registered_Number" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="48d5b1a2-4849-46e8-9b39-c19b91397551" ChangeDateTime="10/01/2025 12:25:44">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[Registration_End_Date]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Inscription_End_Date" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="45e32ea6-7840-4b63-8f31-19a7e0280d2e" ChangeDateTime="10/01/2025 12:27:35">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[Inscription_End_Date]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Registration_End_Date" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="92a44a58-f613-4a18-8b16-78d227ee3de9" ChangeDateTime="10/02/2025 14:13:54">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[current_Round]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Current_Round" />
+  </Operation>
+</Operations>
