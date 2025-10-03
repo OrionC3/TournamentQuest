@@ -57,7 +57,7 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public void DeleteById(Tid id)
+        public virtual void DeleteById(Tid id)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())

@@ -1,7 +1,7 @@
 ﻿
 namespace TournoiEchecs.BLL.Exceptions.Tournament
 {
-    internal class TournamentCategoryFitException : TournamentException
+    public class TournamentCategoryFitException : TournamentException
     {
         public TournamentCategoryFitException()
         {
