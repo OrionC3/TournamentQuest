@@ -225,5 +225,72 @@ namespace TournoiEchecs.DAL.Reopsitories
                 connection.Close();
             }
         }
+
+        public List<User> GetTournamentUsers(int tournamentId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT * FROM Tournament_User 
+                                        JOIN User_ on User_.Id = Tournament_User.User_Id 
+                                        WHERE Tournament_Id = @id
+                                        ";
+
+                command.Parameters.AddWithValue("@Id", tournamentId);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    List<User> users = [];
+                    while (reader.Read())
+                    {
+                        users.Add(new User()
+                        {
+                            Id = (int)reader["ID"],
+                            Pseudo = (string)reader["PSEUDO"],
+                            Email = (string)reader["EMAIL"],
+                            Password = (string)reader["PASSWORD"],
+                            BirthDate = (DateTime)reader["BIRTH_DATE"],
+                            Gender = Enum.Parse<Gender>((string)reader["GENDER"]),
+                            Elo = (int)reader["ELO"],
+                            Role = Enum.Parse<UserRole>((string)reader["Role"]),
+
+                        });
+                    }
+                    return users;
+                }
+            }
+        }
+
+        public void AddTournamentRounds(List<TournamentRound> tournamentRounds)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = $@"INSERT INTO Round_Encounter
+                                        (Tournament_Id, Round, User1_Id, User2_Id, Winner)
+                                        VALUES";
+                int i = 0;
+                foreach (var tr in tournamentRounds)
+                {
+                    command.CommandText += $"(@tid{i},@round{i},@u1{i},@u2{i},@winner{i}),";
+                    command.Parameters.AddWithValue($"@tid{i}", tr.Tournament_Id);
+                    command.Parameters.AddWithValue($"@round{i}", tr.Round);
+                    command.Parameters.AddWithValue($"@u1{i}", tr.User1Id);
+                    command.Parameters.AddWithValue($"@u2{i}", tr.User2Id);
+                    command.Parameters.AddWithValue($"@winner{i}", tr.Winner is null ? DBNull.Value : tr.Winner);
+
+                    i++;
+                }
+                command.CommandText = command.CommandText.Remove(command.CommandText.Length - 1);
+
+                connection.Open();
+
+                command.ExecuteNonQuery();
+
+                connection.Close();
+            }
+        }
     }
 }
+

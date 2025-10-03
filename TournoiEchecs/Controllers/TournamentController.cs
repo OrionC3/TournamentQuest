@@ -140,5 +140,13 @@ namespace TournoiEchecs.Controllers
                 return View("RegistrationError", ex.Message);
             }
         }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("tournament/start/{id}")]
+        public IActionResult Start([FromRoute] int id)
+        {
+            _tournamentService.Start(id);
+            return RedirectToAction("Index", "Tournament");
+        }
     }
 }
