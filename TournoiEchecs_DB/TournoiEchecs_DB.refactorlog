@@ -21,4 +21,11 @@
     <Property Name="ParentElementType" Value="SqlTable" />
     <Property Name="NewName" Value="Registration_End_Date" />
   </Operation>
+  <Operation Name="Rename Refactor" Key="92a44a58-f613-4a18-8b16-78d227ee3de9" ChangeDateTime="10/02/2025 14:13:54">
+    <Property Name="ElementName" Value="[dbo].[Tournament].[current_Round]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Tournament]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Current_Round" />
+  </Operation>
 </Operations>

@@ -56,17 +56,17 @@ namespace TournoiEchecs.Controllers
             }
             catch (TournamentException ex)
             {
-                if (ex is PlayersNumberExeption)
+                if (ex is TournamentPlayersNumberExeption)
                 {
                     ModelState.AddModelError("MinPlayers", ex.Message);
                     ModelState.AddModelError("MaxPlayers", ex.Message);
                 }
-                if (ex is EloException)
+                if (ex is TournamentEloException)
                 {
                     ModelState.AddModelError("MinElo", ex.Message);
                     ModelState.AddModelError("MaxElo", ex.Message);
                 }
-                if (ex is RegistrationDateException)
+                if (ex is TournamentRegistrationDateException)
                 {
                     ModelState.AddModelError("RegistrationEndDate", ex.Message);
                 }
@@ -80,11 +80,37 @@ namespace TournoiEchecs.Controllers
             try
             {
                 _tournamentService.Register(User.IsConnected() ? User.GetId() : null, id);
-                return RedirectToAction("Index", "Home");
+                List<string> message = new()
+                {
+                    "You have been registered for the ",
+                    _tournamentService.GetById(id).Name,
+                    " tournament."
+                };
+                return View("RegistrationSuccess", message);
             }
-            catch (PlayersNumberExeption ex)
+            catch (TournamentException ex)
             {
-                return RedirectToAction("Index", "Home");
+                return View("RegistrationError", ex.Message);
+            }
+        }
+
+        [HttpGet("tournament/unregister/{id}")]
+        public IActionResult UnRegister([FromRoute] int id)
+        {
+            try
+            {
+                _tournamentService.Unregister(User.IsConnected() ? User.GetId() : null, id);
+                List<string> message = new()
+                {
+                    "You have been removed from the ",
+                    _tournamentService.GetById(id).Name,
+                    " tournament."
+                };
+                return View("RegistrationSuccess", message);
+            }
+            catch (TournamentException ex)
+            {
+                return View("RegistrationError", ex.Message);
             }
         }
     }
