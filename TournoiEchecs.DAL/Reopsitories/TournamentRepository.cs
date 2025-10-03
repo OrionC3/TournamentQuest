@@ -291,6 +291,38 @@ namespace TournoiEchecs.DAL.Reopsitories
                 connection.Close();
             }
         }
+
+        public List<TournamentRound> GetTournamentRounds(int tournamentId)
+        {
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = @$"SELECT * FROM Round_Encounter 
+                                        WHERE Tournament_Id = @id
+                                        ";
+
+                command.Parameters.AddWithValue("@Id", tournamentId);
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    List<TournamentRound> rounds = [];
+                    while (reader.Read())
+                    {
+                        rounds.Add(new TournamentRound()
+                        {
+                            Id = (int)reader["ID"],
+                            Tournament_Id = (int)reader["Tournament_Id"],
+                            User1Id = (int)reader["User1_Id"],
+                            User2Id = (int)reader["User2_Id"],
+                            Round = (int)reader["Round"],
+
+                        });
+                    }
+                    return rounds;
+                }
+            }
+        }
     }
 }
 
