@@ -25,7 +25,7 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="Add">Add Tournament</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="Index">Tournament list</a>
                         </li>
                         @if(!User.IsConnected())
                         {
@@ -43,6 +43,9 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Index">User list</a>
                             </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Tournament" asp-action="Add">Add Tournament</a>
+                        </li>
                         }
                         <li class="nav-item">
                             <form method="post" class="d-inline" asp-area="" asp-controller="User" asp-action="Logout">

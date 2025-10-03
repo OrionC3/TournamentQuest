@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TournoiEchecs.BLL.Exceptions.Tournament;
 using TournoiEchecs.BLL.Services;
 using TournoiEchecs.DL.Entities;
@@ -21,6 +22,24 @@ namespace TournoiEchecs.Controllers
             _categoryService = categoryService;
         }
 
+        public IActionResult Index()
+        {
+            List<Tournament> tournaments = _tournamentService.GetAll();
+            List<TournamentIndexDto> dtos = tournaments
+            .Select(tournament => tournament
+            .ToTournamentIndexDto())
+            .ToList();
+            return View(dtos);
+        }
+
+        [HttpGet("tournament/details/{id}")]
+        public IActionResult Details([FromRoute] int id)
+        {
+            TournamentDetailsDto tournament = _tournamentService.GetById(id).ToTournamentDetailsDto();
+            return View(tournament);
+        }
+
+        [Authorize(Roles = "Admin")]
         public IActionResult Add()
         {
             TournamentFormDto t = new();
@@ -28,7 +47,7 @@ namespace TournoiEchecs.Controllers
             t.Categories = _categoryService.GetAll().Select(c => c.ToCategoryDto()).ToList();
             return View(t);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public IActionResult Add([FromForm] TournamentFormDto t)
         {
@@ -72,6 +91,14 @@ namespace TournoiEchecs.Controllers
                 }
             }
             return View(t);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        public IActionResult Delete([FromRoute] int id)
+        {
+            _tournamentService.Delete(id);
+            return RedirectToAction("Index", "Tournament");
         }
 
         [HttpGet("tournament/register/{id}")]

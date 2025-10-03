@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using System.Runtime.InteropServices;
+using System.Security.Claims;
 using TournoiEchecs.BLL.Exceptions.Tournament;
 using TournoiEchecs.DAL.Reopsitories;
 using TournoiEchecs.DL.Entities;
@@ -35,6 +36,26 @@ namespace TournoiEchecs.BLL.Services
                 throw new TournamentRegistrationDateException("Registration limit date too soon");
             }
             _tournamentRepository.AddWithCategories(t);
+        }
+
+
+        public void Delete(int id)
+        {
+            Tournament? tournament = _tournamentRepository.GetOneById(id);
+            if(tournament == null)
+            {
+                throw new Exception($"Tournament with Id : {id} doesn't exist !");
+            }
+            _tournamentRepository.DeleteById(id);
+        }
+        public List<Tournament> GetAll()
+        {
+            return _tournamentRepository.GetAll();
+        }
+
+        public Tournament GetById(int id)
+        {
+            return _tournamentRepository.GetOneById(id);
         }
 
         public void Register(int? userId, int tournamentId)
