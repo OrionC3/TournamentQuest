@@ -16,7 +16,7 @@ namespace TournoiEchecs.Models.Tournaments
         public int MinPlayers { get; set; }
         [DisplayName("Maximum number of players")]
         public int MaxPlayers { get; set; }
-        [DisplayName("Maximum ELO")]
+        [DisplayName("Minimum ELO")]
         public int? MinElo { get; set; }
         [DisplayName("Maximum ELO")]
         public int? MaxElo { get; set; }
