@@ -32,7 +32,7 @@ namespace TournoiEchecs.DAL.Reopsitories
             }
         }
 
-        public Tclass GetOneById(int id) //         public Tclass GetOneById(Tid id)
+        public Tclass GetOneById(Tid id)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
             using (SqlCommand command = connection.CreateCommand())
